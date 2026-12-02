@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KKD Films Production  -  Film Production House in Kathmandu</title>
+  <meta name="description" content="KKD Films Production is a full-service film production house creating brand films, commercials, music videos and documentaries from Kathmandu, Nepal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=kkd-3">
+  <link rel="icon" href="/images/logoonly.png" type="image/png">
+</head>
+<body class="site">
+
+  <!-- ============ PRELOADER ============ -->
+  <div id="preloader">
+    <div class="preloader-inner">
+      <div class="loader-circle"><span></span></div>
+      <img class="loader-logo" src="/images/logowithName.png" alt="KKD Films Production">
+      <p>loading the studio…</p>
+    </div>
+  </div>
+
+  <!-- ============ LOGO ============ -->
+  <a class="logo" href="#home" aria-label="KKD Films Production home">
+    <img class="site-logo-image" src="/images/logowithName.png" alt="KKD Films Production">
+  </a>
+
+  <!-- ============ ROUND MENU BUTTON ============ -->
+  <div class="round-menu-wrapper" id="menuOpenBtn" role="button" aria-label="Open menu" aria-expanded="false">
+    <div class="round-menu"><span class="dot-1"></span><span class="dot-2"></span><span class="dot-3"></span></div>
+  </div>
+
+  <!-- ============ FULLSCREEN NAVIGATION PANEL ============ -->
+  <div class="nav-panel" id="navPanel" aria-hidden="true">
+    <!-- gooey blob start -->
+    <svg class="blob-svg" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="4" />
+          <feColorMatrix in="blur" result="goo" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" />
+        </filter>
+      </defs>
+      <g filter="url(#goo)">
+        <circle cx="35" cy="35" r="12">
+          <animateTransform attributeName="transform" attributeType="XML" repeatCount="indefinite" type="rotate" from="0 60 50" to="360 50 50" dur="8s" />
+          <animate attributeName="fill" repeatCount="indefinite" values="#2b2b31;#3a3a42;#2b2b31" keyTimes="0; 0.5; 1" dur="6s" />
+        </circle>
+        <circle cx="40" cy="35" r="12">
+          <animateTransform attributeName="transform" attributeType="XML" repeatCount="indefinite" type="rotate" dur="6s" from="0 60 50" to="-360 50 50" />
+          <animate attributeName="fill" repeatCount="indefinite" values="#3a3a42;#2b2b31;#3a3a42" keyTimes="0; 0.5; 1" dur="8s" />
+        </circle>
+        <circle cx="45" cy="45" r="25">
+          <animateTransform attributeName="transform" attributeType="XML" repeatCount="indefinite" dur="4s" from="0 50 50" to="360 50 50" type="rotate" />
+          <animate attributeName="fill" repeatCount="indefinite" values="#3a3a42;#2b2b31;#3a3a42" keyTimes="0; 0.5; 1" dur="6s" />
+        </circle>
+        <circle cx="30" cy="60" r="20">
+          <animateTransform attributeName="transform" attributeType="XML" repeatCount="indefinite" dur="10s" from="0 50 50" to="-360 50 50" type="rotate" />
+          <animate attributeName="fill" repeatCount="indefinite" values="#2b2b31;#3a3a42;#2b2b31" keyTimes="0; 0.5; 1" dur="9s" />
+        </circle>
+        <circle cx="60" cy="40" r="15">
+          <animateTransform attributeName="transform" attributeType="XML" repeatCount="indefinite" dur="8s" from="0 40 40" to="360 40 40" type="rotate" />
+          <animate attributeName="fill" repeatCount="indefinite" values="#3a3a42;#2b2b31;#3a3a42" keyTimes="0; 0.5; 1" dur="7s" />
+        </circle>
+      </g>
+    </svg>
+    <!-- gooey blob end -->
+
+    <nav class="nav-menu" aria-label="Navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Films</a>
+      <a href="#blog">Journal</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  </div>
+  <!-- ============ FULLSCREEN NAVIGATION PANEL END ============ -->
+
+  <!-- ============ PAGE HOME / HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-slides" id="heroSlides"></div>
+    <div class="hero-veil"></div>
+
+    <div class="hero-socials" id="heroSocials"></div>
+
+    <div class="hero-content">
+      <p class="hero-accent" id="heroAccent">Stories. Frames. Impact.</p>
+      <h1 class="hero-title" id="heroTitle">KKD FILMS</h1>
+      <h2 class="hero-sub" id="heroSub">Films that move people</h2>
+    </div>
+
+    <div class="hero-controls-wrap">
+      <button class="slide-ctrl" id="prevSlide" aria-label="Previous slide">
+        <svg viewBox="0 0 50 50"><circle class="ring" cx="25" cy="25" r="24"/></svg>
+        <span>←</span>
+      </button>
+      <div class="hero-pagination" id="heroPagination"></div>
+      <button class="slide-ctrl" id="nextSlide" aria-label="Next slide">
+        <svg viewBox="0 0 50 50"><circle class="ring" cx="25" cy="25" r="24"/></svg>
+        <span>→</span>
+      </button>
+      <button class="slide-ctrl play" id="heroProgress" aria-label="Pause slider">
+        <svg viewBox="0 0 50 50"><circle class="ring track" cx="25" cy="25" r="24"/><circle class="ring fill" id="progressFill" cx="25" cy="25" r="24"/></svg>
+        <span class="play-icon" id="playIcon">❚❚</span>
+      </button>
+    </div>
+
+  </section>
+  <!-- ============ PAGE HOME END ============ -->
+
+  <!-- ============ PAGE ABOUT ============ -->
+  <section class="lower-page" id="about">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="container">
+      <div class="section-heading"><span>01.</span> About</div>
+      <div class="marquee-big" id="mq-about" aria-hidden="true"></div>
+      <a class="section-link" href="/about/">Discover KKD Films <span aria-hidden="true">→</span></a>
+
+      <div class="about-grid">
+        <div class="about-media reveal">
+          <div class="about-frame">
+            <img id="aboutImg" src="" alt="Our studio">
+            <div class="stamp">Based in<br><b>Kathmandu, Nepal</b></div>
+          </div>
+        </div>
+        <div class="about-body">
+          <h1 class="big-header" data-bind-html="site.about.heading">A film production house built around story, craft and deadline.</h1>
+          <div class="dot-heading"><span class="dot"></span><span id="aboutEyebrow">Who we are</span></div>
+          <p class="lead" data-bind="site.about.body">KKD Films Production takes an idea from the first treatment to a finished film.</p>
+          <ul class="about-points" id="aboutPoints"></ul>
+        </div>
+      </div>
+
+      <div class="stats-row" id="statsRow"></div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE SERVICES ============ -->
+  <section class="lower-page alt" id="services">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="container">
+      <div class="section-heading"><span>02.</span> Services</div>
+      <div class="marquee-big" id="mq-services" aria-hidden="true"></div>
+      <a class="section-link" href="/services/">Explore our services <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="services-showcase" id="servicesShowcase"></div>
+  </section>
+
+  <!-- ============ PAGE WORKS / PORTFOLIO ============ -->
+  <section class="lower-page" id="portfolio">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="container">
+      <div class="section-heading"><span>03.</span> Films</div>
+      <div class="marquee-big" id="mq-portfolio" aria-hidden="true"></div>
+      <div id="portfolioShowcase"></div>
+    </div>
+  </section>
+
+  <!-- ============ PAGE BLOG / JOURNAL ============ -->
+  <section class="lower-page alt" id="blog">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="container">
+      <div class="section-heading"><span>04.</span> Insights &amp; Journal</div>
+      <div class="marquee-big" id="mq-blog" aria-hidden="true"></div>
+      <div class="blog-header-row">
+        <a class="section-link" href="/blog/">Read all articles <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="blog-grid" id="blogShowcase"></div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials" id="testimonials">
+    <div class="testi-veil"></div>
+    <div class="container testi-center">
+      <div class="section-heading light"><span>✦</span> Hear it from our clients</div>
+      <h1 class="testi-quote" id="testiQuote"></h1>
+      <div class="testi-author" id="testiAuthor"></div>
+      <div class="testi-dots" id="testiDots"></div>
+    </div>
+  </section>
+
+  <section class="home-cta" id="contact" aria-label="Start a project">
+    <div class="container">
+      <p class="section-heading"><span>✦</span> Have a project in mind?</p>
+      <h2>Let’s make something<br><em>worth watching.</em></h2>
+      <a class="home-cta-link" href="/contact/">Start a conversation <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container foot-row">
+      <p>KKD Films Production <a href="#">© <span id="year"></span> All Rights Reserved.</a></p>
+      <p class="foot-admin"><a href="/login">Admin login ◆</a></p>
+    </div>
+  </footer>
+
+  <!-- ============ TO TOP ============ -->
+  <a class="to-top" href="#home" aria-label="Back to top">↑</a>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <button class="lightbox-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lightbox-arrow prev" id="lbPrev" aria-label="Previous">←</button>
+    <figure class="lightbox-figure">
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lightbox-arrow next" id="lbNext" aria-label="Next">→</button>
+  </div>
+
+  <script src="/js/main.js?v=kkd-2"></script>
+</body>
+</html>
