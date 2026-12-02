@@ -1,0 +1,18 @@
+node_modules
+npm-debug.log*
+
+.git
+.gitignore
+.github
+
+# never bake secrets into an image
+.env
+
+# runtime data: rebuilt inside the container, and far too large to copy
+frontend/uploads/*
+!frontend/uploads/.gitkeep
+backend/data/*
+!backend/data/.gitkeep
+
+# local notes vault and editor tooling
+opencode.json
