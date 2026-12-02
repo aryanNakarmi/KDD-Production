@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel  -  KKD Films Production</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/vendor/quill.snow.css?v=admin1">
+  <link rel="stylesheet" href="/css/style.css?v=admin1">
+  <link rel="stylesheet" href="/css/admin.css?v=admin7">
+  <link rel="stylesheet" href="/css/quill-dark.css?v=admin1">
+  <link rel="icon" href="/images/logoonly.png" type="image/png">
+</head>
+<body>
+  <div class="dash">
+    <!-- ======= SIDEBAR ======= -->
+    <aside class="dash-side">
+      <a class="logo" href="/">
+        <img class="admin-logo-image" src="/images/logoonly.png" alt="KKD Films Production">
+        <span class="t">Admin panel</span>
+      </a>
+
+      <button class="dash-tab active" data-tab="overview">⌂ Overview</button>
+      <button class="dash-tab" data-tab="slides">◈ Hero Slides <span class="badge" id="bSlides">0</span></button>
+      <button class="dash-tab" data-tab="services">◆ Services <span class="badge" id="bServices">0</span></button>
+      <button class="dash-tab" data-tab="messages">✉ Messages <span class="badge" id="bMessages">0</span></button>
+      <button class="dash-tab" data-tab="blogs">✎ Blogs <span class="badge" id="bPosts">0</span></button>
+      <button class="dash-tab" data-tab="content">✎ Site Content</button>
+      <button class="dash-tab" data-tab="security">⚿ Security</button>
+
+      <div class="side-foot">
+        <div class="side-user">Signed in as <b id="adminName">admin</b></div>
+        <a class="btn btn-ghost btn-sm" href="/" target="_blank">View site ↗</a>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
+      </div>
+    </aside>
+
+    <!-- ======= MAIN ======= -->
+    <main class="dash-main">
+      <div class="dash-top">
+        <div>
+          <h1 id="pageTitle">Overview</h1>
+          <p class="sub" id="pageSub">Everything you need to manage the website.</p>
+        </div>
+        <div class="dash-top-actions" id="topActions"></div>
+      </div>
+
+      <!-- Overview -->
+      <section class="panel active" id="panel-overview">
+        <div class="stat-cards">
+          <div class="stat-card"><div class="v" id="sSlides">0</div><div class="l">Hero slides</div></div>
+          <div class="stat-card"><div class="v" id="sMessages">0</div><div class="l">New messages</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>Latest messages</h3>
+            <a class="btn btn-ghost btn-sm" data-goto="messages">View all →</a>
+          </div>
+          <div id="overviewMessages"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><h3>Quick guide</h3></div>
+          <div style="color:var(--muted);font-size:14px;line-height:1.9">
+            <p>• <b style="color:var(--accent)">Hero Slides</b> — the fullscreen images &amp; headlines on the homepage slider.</p>
+            <p>• <b style="color:var(--accent)">Services</b> — edit service details and manage the representative image and gallery shown across the website.</p>
+            <p>• <b style="color:var(--accent)">Messages</b> — enquiries sent through the contact form.</p>
+            <p>• <b style="color:var(--accent)">Site Content</b> — services, testimonials, stats, contact details &amp; more.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hero slides -->
+      <section class="panel" id="panel-slides">
+        <div class="card">
+          <div class="card-title">
+            <h3>Hero slides</h3>
+            <button class="btn btn-solid btn-sm" id="addSlideBtn">+ Add slide</button>
+          </div>
+          <div id="slidesList"></div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section class="panel" id="panel-services">
+        <div class="card">
+          <div class="card-title">
+            <h3>Services &amp; galleries</h3>
+          </div>
+          <p class="content-help">Each service has a title, description and image gallery. Set the landing page background image in Site Content.</p>
+          <div id="servicesList"></div>
+        </div>
+      </section>
+
+      <!-- Blogs -->
+      <section class="panel" id="panel-blogs">
+        <div class="card">
+          <div class="card-title">
+            <h3>Blog posts</h3>
+          </div>
+          <p class="content-help">Manage blog articles. Each post needs a title, featured image, excerpt and full content.</p>
+          <div id="blogsList"></div>
+        </div>
+      </section>
+
+      <!-- Messages -->
+      <section class="panel" id="panel-messages">
+        <div class="card">
+          <div class="card-title"><h3>Contact form messages</h3></div>
+          <div id="messagesList"></div>
+        </div>
+      </section>
+
+      <!-- Content -->
+      <section class="panel" id="panel-content">
+        <div class="card">
+          <div class="card-title">
+            <h3>Site content</h3>
+            <button class="btn btn-solid btn-sm" id="saveContentBtn">Save changes</button>
+          </div>
+
+          <div class="content-section">
+            <h4>Basics</h4>
+            <div class="form-grid">
+              <div class="field"><label>Site name</label><input id="c-name"></div>
+              <div class="field"><label>Tagline</label><input id="c-tagline"></div>
+              <div class="field full"><label>Large moving titles</label></div>
+              <div class="field"><label>About title</label><input id="c-mq-about"></div>
+              <div class="field"><label>Services title</label><input id="c-mq-services"></div>
+              <div class="field"><label>Works title</label><input id="c-mq-portfolio"></div>
+              <div class="field"><label>Contact title</label><input id="c-mq-contact"></div>
+            </div>
+          </div>
+
+          <div class="content-section">
+            <h4>About</h4>
+            <div class="form-grid">
+              <div class="field full"><label>Eyebrow</label><input id="c-ab-eyebrow"></div>
+              <div class="field full"><label>Heading</label><input id="c-ab-heading"></div>
+              <div class="field full"><label>Body</label><textarea rows="3" id="c-ab-body"></textarea></div>
+              <div class="field full">
+                <label>About image</label>
+                <div class="upload-row">
+                  <img class="preview" id="abPreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview">
+                  <div style="flex:1;min-width:200px">
+                    <input type="hidden" id="c-ab-image" value="">
+                    <input id="abFileInput" type="file" accept="image/*">
+                    <label class="btn btn-ghost btn-sm file-input" for="abFileInput">Choose from device</label>
+                  </div>
+                </div>
+              </div>
+              <div class="field full"><label>Points (one per line)</label><textarea rows="3" id="c-ab-points"></textarea></div>
+            </div>
+          </div>
+
+          <div class="content-section">
+            <h4>Services</h4>
+            <p class="content-help">Services are managed in the dedicated <a href="#" data-goto="services" style="color:var(--accent)">Services tab</a>  -  you can add, edit and remove services there, along with their photo galleries.</p>
+            <div class="form-grid">
+              <div class="field full">
+                <label>Landing page background image (shown between services)</label>
+                <div class="upload-row">
+                  <img class="preview" id="svcLandingPreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview">
+                  <div style="flex:1;min-width:200px">
+                    <input type="hidden" id="c-svc-landing-image" value="">
+                    <input id="svcLandingFileInput" type="file" accept="image/*">
+                    <label class="btn btn-ghost btn-sm file-input" for="svcLandingFileInput">Choose from device</label>
+                  </div>
+                </div>
+                <p style="color:var(--muted);font-size:12px;margin-top:6px">Remember to click "Save all changes" after uploading.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-section">
+            <h4>Stats</h4>
+            <div id="statsRepeater"></div>
+            <button class="btn btn-ghost btn-sm add-row-btn" id="addStatBtn">+ Add stat</button>
+          </div>
+
+          <div class="content-section">
+            <h4>Testimonials</h4>
+            <div class="field full">
+              <label>Background image</label>
+              <div class="upload-row">
+                <img class="preview" id="testiBgPreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview">
+                <div style="flex:1;min-width:200px">
+                  <input type="hidden" id="c-testi-image" value="">
+                  <input id="testiBgFileInput" type="file" accept="image/*">
+                  <label class="btn btn-ghost btn-sm file-input" for="testiBgFileInput">Choose from device</label>
+                </div>
+              </div>
+              <p style="color:var(--muted);font-size:12px;margin-top:6px">Shown behind the client quotes on the home page. Remember to click "Save all changes" after uploading.</p>
+            </div>
+            <div id="testiRepeater"></div>
+            <button class="btn btn-ghost btn-sm add-row-btn" id="addTestiBtn">+ Add testimonial</button>
+          </div>
+
+          <div class="content-section">
+            <h4>Contact</h4>
+            <div class="form-grid">
+              <div class="field"><label>Address</label><input id="c-co-address"></div>
+              <div class="field"><label>Phone</label><input id="c-co-phone"></div>
+              <div class="field"><label>Email</label><input id="c-co-email"></div>
+              <div class="field"><label>Hours</label><input id="c-co-hours"></div>
+              <div class="field full"><label>Google Maps URL</label><input id="c-co-map-url" placeholder="https://www.google.com/maps/place/..."></div>
+            </div>
+          </div>
+
+          <div class="content-section">
+            <h4>Socials</h4>
+            <div id="socialsRepeater"></div>
+            <button class="btn btn-ghost btn-sm add-row-btn" id="addSocialBtn">+ Add social link</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Security -->
+      <section class="panel" id="panel-security">
+        <div class="card" style="max-width:520px">
+          <div class="card-title"><h3>Admin profile</h3></div>
+          <div class="field"><label>Display name</label><input id="admin-profile-name"></div>
+          <div class="field"><label>Reset email</label><input type="email" id="admin-profile-email"></div>
+          <p class="form-status" id="profile-status"></p>
+          <button class="btn btn-solid" id="profileSaveBtn">Save profile</button>
+        </div>
+        <div class="card" style="max-width:520px">
+          <div class="card-title"><h3>Change password</h3></div>
+          <form id="passwordForm">
+            <!-- Hidden username field: password-manager & accessibility requirement -->
+            <input type="text" name="username" id="pw-username" autocomplete="username" value="admin" aria-hidden="true" tabindex="-1" class="visually-hidden" required>
+            <div class="field"><label for="pw-current">Current password</label><div class="password-field"><input type="password" id="pw-current" autocomplete="current-password" required><button type="button" class="password-toggle" data-password-toggle aria-label="Show password">👁</button></div></div>
+            <div class="field"><label for="pw-new">New password (min 6 characters)</label><div class="password-field"><input type="password" id="pw-new" autocomplete="new-password" minlength="6" required><button type="button" class="password-toggle" data-password-toggle aria-label="Show password">👁</button></div></div>
+            <div class="field"><label for="pw-confirm">Confirm new password</label><div class="password-field"><input type="password" id="pw-confirm" autocomplete="new-password" minlength="6" required><button type="button" class="password-toggle" data-password-toggle aria-label="Show password">👁</button></div></div>
+            <p class="form-status" id="pw-status"></p>
+            <button type="submit" class="btn btn-solid" id="pwSaveBtn">Update password</button>
+          </form>
+        </div>
+        <div class="card" style="max-width:520px">
+          <div class="card-title"><h3>Two-factor authentication</h3></div>
+          <p class="sub" id="mfa-status-text">Checking…</p>
+          <div id="mfa-disabled-view">
+            <p class="content-help">Add an extra layer of security. Works with <strong>Microsoft Authenticator</strong>, Google Authenticator or any TOTP app. Scan the QR code, then enter the 6-digit code to confirm.</p>
+            <button class="btn btn-solid" id="mfaSetupBtn">Set up MFA</button>
+          </div>
+          <div id="mfa-setup-view" style="display:none">
+            <div style="text-align:center;margin:12px 0"><img id="mfa-qr" alt="MFA QR code" style="max-width:240px;border-radius:8px;background:#121212;padding:8px"></div>
+            <div class="field"><label>Or enter this key manually</label><input id="mfa-secret" readonly style="font-family:monospace;letter-spacing:2px"></div>
+            <div class="field"><label>6-digit code from your app</label><input id="mfa-code" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"></div>
+            <p class="form-status" id="mfa-setup-status"></p>
+            <button class="btn btn-solid" id="mfaEnableBtn">Verify &amp; enable</button>
+            <button class="btn btn-ghost" id="mfaCancelBtn" style="margin-left:8px">Cancel</button>
+          </div>
+          <div id="mfa-recovery-view" style="display:none">
+            <p class="content-help"><strong>Save these recovery codes now</strong> — each works once if you lose your phone. They are shown only this once.</p>
+            <pre id="mfa-recovery-codes" style="background:rgba(0,0,0,.35);padding:12px;border-radius:8px;font-size:14px;line-height:1.7"></pre>
+            <button class="btn btn-solid" id="mfaDoneBtn">I've saved them</button>
+          </div>
+          <div id="mfa-enabled-view" style="display:none">
+            <p class="content-help">MFA is <strong style="color:#4ade80">active</strong>. Login requires a 6-digit code from your authenticator app. Disabling requires a valid code or a recovery code.</p>
+            <div class="field"><label>6-digit code (or recovery code) to disable</label><input id="mfa-disable-code" inputmode="text" maxlength="16" placeholder="123456 or recovery code" autocomplete="one-time-code"></div>
+            <p class="form-status" id="mfa-disable-status"></p>
+            <button class="btn btn-ghost" id="mfaDisableBtn">Disable MFA</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======= EDITOR MODAL ======= -->
+  <div class="modal-back" id="modalBack">
+    <div class="modal">
+      <button class="modal-close-x" id="modalClose" aria-label="Close">✕</button>
+      <h3 id="modalTitle">Edit item</h3>
+      <p class="sub" id="modalSub"></p>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+        <button class="btn btn-solid" id="modalSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= GALLERY UPLOAD MODAL ======= -->
+  <div class="modal-back" id="galModalBack">
+    <div class="modal">
+      <button class="modal-close-x" id="galModalClose" aria-label="Close">✕</button>
+      <h3>Add gallery entry</h3>
+      <p class="sub">Upload an image and add a name and description. Add a YouTube or Vimeo link to make it a video entry  -  the image is then used as its poster frame.</p>
+      <div id="galModalBody">
+        <div class="field full">
+          <label>Image</label>
+          <div class="upload-row">
+            <img class="preview" id="galPreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="preview">
+            <div style="flex:1;min-width:200px">
+              <input id="galFileInput" type="file" accept="image/*">
+              <label class="btn btn-ghost btn-sm file-input" for="galFileInput">Choose from device</label>
+            </div>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Name</label>
+          <input id="galNameInput" placeholder="e.g. Logo design, Poster series">
+        </div>
+        <div class="field full">
+          <label>Description</label>
+          <textarea rows="2" id="galDescInput" placeholder="Describe this image"></textarea>
+        </div>
+        <div class="field full">
+          <label>Video URL (optional)</label>
+          <input id="galVideoInput" placeholder="YouTube / Vimeo link, an &lt;iframe&gt; embed code, or a direct .mp4/.webm file URL">
+          <p class="content-help">YouTube and Vimeo links play for everyone. You can also paste a full &lt;iframe&gt; embed code (e.g. from SharePoint's Embed dialog) or a direct .mp4/.webm file URL. SharePoint / OneDrive share links only play for viewers signed in to Microsoft 365 with access to the file, so they won't work for public visitors.</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="galModalCancel">Cancel</button>
+        <button class="btn btn-solid" id="galModalSave">Upload &amp; save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= GALLERY EDIT / REPLACE MODAL ======= -->
+  <div class="modal-back gallery-edit-modal" id="galleryEditModalBack">
+    <div class="modal">
+      <button class="modal-close-x" id="galleryEditModalClose" aria-label="Close">✕</button>
+      <h3 id="galleryEditTitle">Edit gallery image</h3>
+      <p class="modal-body-desc" id="galleryEditSub">Replace the image, or update the name and description.</p>
+      <div id="galleryEditBody">
+        <div class="field full">
+          <label>Current image</label>
+          <img class="gal-edit-preview" id="galleryEditPreview" src="" alt="current image">
+        </div>
+        <div class="field full">
+          <label>Replace with (leave empty to keep current image)</label>
+          <div class="upload-row">
+            <img class="preview" id="galleryEditNewPreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="new image preview">
+            <div style="flex:1;min-width:200px">
+              <input id="galleryEditFileInput" type="file" accept="image/*">
+              <label class="btn btn-ghost btn-sm file-input" for="galleryEditFileInput">Choose from device</label>
+            </div>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Name</label>
+          <input id="galleryEditNameInput" placeholder="e.g. Logo design, Poster series">
+        </div>
+        <div class="field full">
+          <label>Description</label>
+          <textarea rows="2" id="galleryEditDescInput" placeholder="Describe this image"></textarea>
+        </div>
+        <div class="field full">
+          <label>Video URL (optional)</label>
+          <input id="galleryEditVideoInput" placeholder="YouTube / Vimeo link, an &lt;iframe&gt; embed code, or a direct .mp4/.webm file URL">
+          <p class="content-help">Leave empty for a photo. SharePoint / OneDrive links only play for viewers signed in to Microsoft 365 with access to the file.</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="galleryEditModalCancel">Cancel</button>
+        <button class="btn btn-solid" id="galleryEditModalSave">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/vendor/quill.js?v=admin1"></script>
+  <script src="/js/admin.js?v=kkd-1"></script>
+</body>
+</html>
