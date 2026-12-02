@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login  -  KKD Films Production</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css?v=admin7">
+  <link rel="icon" href="/images/logoonly.png" type="image/png">
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+      <img class="login-logo-image" src="/images/logowithName.png" alt="KKD Films Production">
+      <p>Admin panel  -  sign in to manage the website</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" autocomplete="username" required placeholder="admin">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-field"><input type="password" id="password" autocomplete="current-password" required placeholder="••••••••"><button type="button" class="password-toggle" data-password-toggle aria-label="Show password">👁</button></div>
+        </div>
+        <div class="field" id="mfa-field" style="display:none">
+          <label for="mfa-code">Authenticator code or recovery code</label>
+          <input type="text" id="mfa-code" inputmode="text" maxlength="16" autocomplete="one-time-code" placeholder="123456 or recovery code">
+        </div>
+        <p><a href="/forgot-password">Forgot password?</a></p>
+        <p class="login-error" id="loginError"></p>
+        <button type="submit" class="btn btn-solid" id="loginBtn" style="width:100%">Sign in →</button>
+      </form>
+      <p class="login-foot"><a href="/">← Back to website</a></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const err = document.getElementById('loginError');
+      err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+      // A 6-digit authenticator code or a longer recovery code, either of
+      // which may be typed with spaces or dashes.
+      const code = (document.getElementById('mfa-code').value || '')
+        .replace(/[\s-]/g, '')
+        .toLowerCase();
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value,
+            code
+          })
+        });
+        const json = await res.json();
+        if (res.status === 401 && json.mfaRequired) {
+          // Password was correct — now ask for the authenticator code.
+          document.getElementById('mfa-field').style.display = '';
+          document.getElementById('mfa-code').focus();
+          throw new Error('Enter the 6-digit code from your authenticator app, or one of your saved recovery codes');
+        }
+        if (!res.ok) throw new Error(json.error || 'Login failed');
+        window.location.href = '/admin';
+      } catch (ex) {
+        err.textContent = ex.message || 'Invalid username or password';
+        btn.disabled = false;
+        btn.textContent = 'Sign in →';
+      }
+    });
+    document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const input = toggle.parentElement.querySelector('input');
+        const visible = input.type === 'text';
+        input.type = visible ? 'password' : 'text';
+        toggle.setAttribute('aria-label', visible ? 'Show password' : 'Hide password');
+        toggle.textContent = visible ? '◉' : '◉';
+      });
+    });
+  </script>
+</body>
+</html>
