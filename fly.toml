@@ -1,0 +1,46 @@
+# Fly.io deployment for the KKD Films Production site.
+#
+# This app is a long-running Express server, not a set of functions, and on
+# purpose runs as exactly one machine: sessions and login rate limits live in
+# the process's memory, so a second machine would log the admin out at random
+# and count failed logins twice. Grow vertically, not horizontally, unless
+# sessions move into Postgres first.
+app = "kkd-films"
+# Mumbai is the closest region to Nepal; use "sin" if "bom" has no capacity.
+primary_region = "bom"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3000"
+  HOST = "0.0.0.0"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # Never stop the machine: a cold start wipes the sessions with it, and the
+  # admin would be logged out mid-edit.
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  # The health check is the one the server already exposes.
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/healthz"
+    timeout = "5s"
+
+# Uploaded images and clips survive deploys only because they live here.
+# Without this mount the container's filesystem is thrown away on every deploy
+# and every photo the content points at starts returning 404.
+[[mounts]]
+  source = "kkd_uploads"
+  destination = "/app/frontend/uploads"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
