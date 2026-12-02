@@ -1,0 +1,31 @@
+{
+  "name": "kkd-films-production",
+  "version": "1.0.0",
+  "description": "KKD Films Production  -  film production house website. Guest website + admin panel to manage films, projects, blog posts and images.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "migrate:postgres": "node backend/scripts/migrate-to-postgres.js",
+    "check:deploy": "node backend/scripts/check-deploy.js"
+  },
+  "keywords": [
+    "film",
+    "production",
+    "portfolio",
+    "admin",
+    "website"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^10.0.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4"
+  }
+}
