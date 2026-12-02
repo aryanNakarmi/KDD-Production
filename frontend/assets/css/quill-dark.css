@@ -1,0 +1,147 @@
+/* Quill dark theme - matches the KKD Films admin panel */
+
+.ql-container {
+  background: #1e1e1e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #e8e8e8;
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.ql-editor {
+  min-height: 200px;
+  padding: 16px;
+}
+
+.ql-editor {
+  min-height: 180px;
+  padding: 0;
+  color: #e8e8e8;
+  line-height: 1.7;
+}
+
+.ql-editor.ql-blank::before {
+  color: rgba(160, 160, 160, 0.5);
+  font-style: normal;
+  left: 0;
+  position: absolute;
+  top: 0;
+  content: 'Write your article content here...';
+}
+
+.ql-editor p {
+  margin: 0 0 12px;
+}
+
+.ql-editor h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 24px 0 12px;
+  text-transform: uppercase;
+}
+
+.ql-editor h3 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 20px 0 10px;
+  text-transform: uppercase;
+}
+
+.ql-editor a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.ql-editor ul, .ql-editor ol {
+  margin: 0 0 12px 24px;
+  color: #d0d0d0;
+}
+
+.ql-editor li {
+  margin-bottom: 4px;
+}
+
+/* Toolbar */
+
+.ql-toolbar.ql-snow {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  background: #181818;
+  padding: 8px 12px;
+}
+
+.ql-toolbar.ql-snow .ql-formats {
+  margin-right: 12px;
+}
+
+.ql-toolbar.ql-snow button {
+  filter: invert(0.8);
+}
+
+.ql-toolbar.ql-snow button:hover {
+  filter: invert(1);
+}
+
+.ql-toolbar.ql-snow .ql-picker {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ql-toolbar.ql-snow .ql-picker:hover {
+  color: #ffffff;
+}
+
+.ql-toolbar.ql-snow .ql-picker-options {
+  background: #1e1e1e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.ql-toolbar.ql-snow .ql-picker-options button {
+  color: #e8e8e8;
+  filter: none;
+}
+
+.ql-toolbar.ql-snow .ql-picker-options button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ql-toolbar.ql-snow .ql-color-picker .ql-picker-options {
+  background: #1e1e1e;
+}
+
+.ql-toolbar.ql-snow .ql-color-picker .ql-picker-options button {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ql-snow .ql-tooltip {
+  background: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.ql-snow .ql-tooltip button {
+  color: #e8e8e8;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ql-snow .ql-tooltip button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Placeholder */
+
+.ql-toolbar.ql-snow .ql-editor {
+  font-family: 'Raleway', sans-serif;
+  font-size: 12px;
+  color: rgba(160, 160, 160, 0.5);
+  letter-spacing: 0.05em;
+}
