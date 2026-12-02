@@ -1,0 +1,11 @@
+node_modules/
+.env
+frontend/uploads/*
+!frontend/uploads/.gitkeep
+backend/data/*
+!backend/data/.gitkeep
+*.log
+.DS_Store
+
+# local notes vault and editor tooling, not part of the project
+opencode.json
