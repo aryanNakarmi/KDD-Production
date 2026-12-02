@@ -1,0 +1,5 @@
+# Windows clones would otherwise check these out with CRLF. A CRLF shebang
+# breaks the container's entrypoint ("no such file or directory"), and a CRLF
+# continuation inside the Dockerfile breaks RUN commands.
+*.sh text eol=lf
+Dockerfile text eol=lf
