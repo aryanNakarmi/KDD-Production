@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" role="img" aria-label="KKD Films Production">
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- clapperboard body -->
+    <rect x="26" y="52" width="88" height="62" rx="4" />
+    <!-- clapper lid -->
+    <path d="M26 52 L36 28 L124 28 L114 52 Z" />
+  </g>
+  <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <path d="M46 33 L38 47" />
+    <path d="M70 33 L62 47" />
+    <path d="M94 33 L86 47" />
+  </g>
+  <g fill="#ffffff">
+    <text x="146" y="70" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" letter-spacing="4">KKD</text>
+    <text x="149" y="101" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" letter-spacing="6.5" fill="#c9c9c9">FILMS PRODUCTION</text>
+  </g>
+</svg>
